@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Configuración Git Bash y GitHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Inconsolata:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --bg-light: #f8f9fa;
+            --bg-dark: #343a40;
+            --code-bg: #212529;
+            --text-color: #333;
+            --shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+        }
+
+        /* Estilos Base para Escritorio */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 30px;
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        h1 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        h2 {
+            color: var(--bg-dark);
+            margin-top: 35px;
+            padding-bottom: 5px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            border-bottom: 1px solid #dee2e6;
+        }
+        h3 {
+            color: var(--secondary-color);
+            margin-top: 25px;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        
+        /* --- Código y Botón --- */
+        code {
+            font-family: 'Inconsolata', monospace;
+            background-color: #e9ecef;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-size: 0.95em;
+            color: var(--danger-color);
+        }
+        .code-block-container {
+            position: relative;
+            margin: 15px 0;
+        }
+        pre {
+            background-color: var(--code-bg);
+            color: #ffffff;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 1.0em;
+            margin: 0;
+            border: 1px solid #495057;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+            display: block;
+            white-space: pre-wrap;
+        }
+        .copy-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s, opacity 0.3s;
+            opacity: 0.9;
+        }
+        .copy-button:hover {
+            background-color: #218838;
+            opacity: 1;
+        }
+
+        /* --- Alertas y Notas --- */
+        .note {
+            background-color: #e2f0fb;
+            color: #004085;
+            padding: 15px;
+            border-left: 5px solid var(--primary-color);
+            border-radius: 5px;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        /* --- Tablas --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            display: block;
+            overflow-x: auto;
+        }
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: left;
+            white-space: nowrap;
+        }
+        th {
+            background-color: #e9ecef;
+            color: var(--bg-dark);
+            font-weight: 700;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        /* --- Estilos del Desplegable (Solución de Errores) --- */
+        .collapsible-header {
+            cursor: pointer;
+            background-color: var(--danger-color); /* Color distintivo para errores */
+            color: white;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-top: 35px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+        .collapsible-header:hover {
+            background-color: #c82333; /* Rojo más oscuro al pasar el ratón */
+        }
+        .collapsible-content {
+            padding: 10px 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-top: none;
+            border-radius: 0 0 6px 6px;
+        }
+        .collapsible-content.open {
+            max-height: 1000px;
+            padding: 20px;
+        }
+        .arrow {
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+        .collapsible-header[aria-expanded="true"] .arrow {
+            transform: rotate(90deg);
+        }
+
+
+        /* MEDIA QUERIES para Responsive (Móviles) */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+                font-size: 14px;
+            }
+            .container {
+                padding: 20px 15px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            h2 {
+                font-size: 1.4rem;
+            }
+            .collapsible-header {
+                font-size: 1.4rem;
+                padding: 10px 15px;
+            }
+            
+            pre {
+                padding: 15px 10px;
+                font-size: 0.9em;
+            }
+            
+            .copy-button {
+                top: auto;
+                bottom: 5px; 
+                right: 5px;
+                padding: 4px 8px;
+            }
+
+            table {
+                width: 100%;
+                display: block;
+            }
+            th, td {
+                white-space: normal;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Manual de Configuración Git Bash y GitHub</h1>
+        <p class="note">
+            <strong>ATENCIÓN:</strong> Al pegar comandos en Git Bash, use **Clic derecho + Paste** o **Shift + Insert** para evitar el error <code>command not found</code>. Siempre verifique su comando antes de presionar Enter.
+        </p>
+
+        <h2>Datos de Usuario (Configuración Actual)</h2>
+        <p>Esta es la información que se usará en todos tus commits:</p>
+        <ul>
+            <li>Usuario Global: <code>Sayyed-G</code></li>
+            <li>Correo Global: <code>sayyedg@hotmail.com</code> (Recuerda reemplazar este correo si aún no lo has configurado)</li>
+        </ul>
+
+        <hr>
+
+        <h2>Configuración Inicial de Git</h2>
+
+        <h3>Configurar tu Nombre de Usuario</h3>
+        <p>Establece tu identidad para todos tus proyectos:</p>
+        <div class="code-block-container">
+            <pre><code>git config --global user.name "Sayyed-G"</code></pre>
+        </div>
+
+        <h3>Configurar tu Correo Electrónico</h3>
+        <p>Asocia tu correo con tus commits:</p>
+        <div class="code-block-container">
+            <pre><code>git config --global user.email "sayyedg@hotmail.com"</code></pre>
+        </div>
+
+        <h3>Verificación de Usuario y Correo</h3>
+        <p>Para comprobar que la configuración se haya guardado correctamente:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Objetivo</th>
+                    <th>Comando de Verificación</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Saber cuál es mi usuario actual</td>
+                    <td><div class="code-block-container"><pre><code>git config --global user.name</code></pre></div></td>
+                </tr>
+                <tr>
+                    <td>Saber cuál es mi correo actual</td>
+                    <td><div class="code-block-container"><pre><code>git config --global user.email</code></pre></div></td>
+                </tr>
+                <tr>
+                    <td>Saber cuál es el usuario y correo</td>
+                    <td><div class="code-block-container"><pre><code>git config --global --list</code></pre></div></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h2>Cambio de Usuario en el Equipo</h2>
+        <p>Si necesitas cambiar la información de identidad en el futuro:</p>
+
+        <h3>Cambio de Usuario</h3>
+        <div class="code-block-container">
+            <pre><code>git config --global user.name "Nuevo-Usuario-Ejemplo"</code></pre>
+        </div>
+
+        <h3>Cambio de Correo</h3>
+        <div class="code-block-container">
+            <pre><code>git config --global user.email "nuevo-email@otrodominio.com"</code></pre>
+        </div>
+
+        <h3>Saber si los cambios se efectuaron</h3>
+        <div class="code-block-container">
+            <pre><code>git config --global --list</code></pre>
+        </div>
+
+        <hr>
+
+        <h2>Preparar el Proyecto Local</h2>
+        <p>Pasos para convertir una carpeta de proyecto en un repositorio Git.</p>
+
+        <h3>Navega a la carpeta de tu proyecto en Git Bash</h3>
+        <div class="code-block-container">
+            <pre><code>cd /ruta/a/tu/proyecto</code></pre>
+        </div>
+
+        <h3>Inicializa un repositorio de Git en esa carpeta</h3>
+        <div class="code-block-container">
+            <pre><code>git init</code></pre>
+        </div>
+
+        <hr>
+
+        <h2>Conectar y Subir tus Códigos</h2>
+        <p>Secuencia de comandos para el primer envío de tu proyecto a GitHub.</p>
+
+        <h3>Añadir todos los archivos al Staging Area</h3>
+        <p>Prepara todos los cambios y archivos nuevos para el commit.</p>
+        <div class="code-block-container">
+            <pre><code>git add .</code></pre>
+        </div>
+
+        <h3>Confirmar los cambios (crear un commit)</h3>
+        <p>Guarda los cambios localmente con un mensaje descriptivo.</p>
+        <div class="code-block-container">
+            <pre><code>git commit -m "Primer commit de mi proyecto"</code></pre>
+        </div>
+
+        <h3>Vincular tu repositorio local con el remoto</h3>
+        <p>Reemplaza <code>URL_DEL_REPOSITORIO</code> por la URL que copiaste de GitHub (HTTPS o SSH).</p>
+        <div class="code-block-container">
+            <pre><code>git remote add origin URL_DEL_REPOSITORIO</code></pre>
+        </div>
+
+        <h3>Determinar rama (master o main)</h3>
+        <p>Usa este comando para ver el nombre de tu rama actual (marcada con <code>*</code>).</p>
+        <div class="code-block-container">
+            <pre><code>git branch</code></pre>
+        </div>
+
+        <h3>Subir los cambios al repositorio remoto (primer push)</h3>
+        <p>El argumento <code>-u origin [rama]</code> solo se usa la **primera vez** para establecer la conexión.</p>
+        <div class="code-block-container">
+            <pre><code>git push -u origin main</code></pre>
+        </div>
+        <p>*(Usar <code>master</code> si tu rama local se llama así).*</p>
+
+        
+
+        <h2>🚀 Ciclo de Trabajo Diario</h2>
+        <p>La secuencia que usarás cada vez que termines una característica o corrección y quieras guardar el progreso.</p>
+        <ol>
+            <li>**Hacer Cambios** en tus archivos.</li>
+            <li>**Preparar y Guardar (Localmente):**
+                <div class="code-block-container">
+                    <pre><code>git add .
+git commit -m "Mensaje claro de los cambios realizados"</code></pre>
+                </div>
+            </li>
+            <li>**Subir (Remoto):** Envía tus commits guardados a GitHub.
+                <div class="code-block-container">
+                    <pre><code>git push</code></pre>
+                </div>
+            </li>
+        </ol>
+    
+        <hr>
+
+        <div class="collapsible-header" id="errores-header" role="button" aria-expanded="false" aria-controls="errores-content">
+            🛠️ Solución Común de Errores
+            <span class="arrow">▶</span>
+        </div>
+        
+        <div class="collapsible-content" id="errores-content" aria-hidden="true">
+            <p>Problemas comunes al trabajar con Git Bash y sus soluciones directas.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Problema / Mensaje de Error</th>
+                        <th>Comando o Solución</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Error <code>bash: $'\E[200~git': command not found</code></td>
+                        <td>Escribir el comando a mano o usar el método de pegar compatible con Bash (Clic Derecho + Paste).</td>
+                    </tr>
+                    <tr>
+                        <td>Error <code>src refspec main does not match any</code></td>
+                        <td>Tu rama local se llama <code>master</code>. Usa `git push -u origin master`.</td>
+                    </tr>
+                    <tr>
+                        <td>Tu rama es <code>master</code> pero GitHub pide <code>main</code></td>
+                        <td>Renombra la rama local antes de subir: <div class="code-block-container"><pre><code>git branch -M main</code></pre></div></td>
+                    </tr>
+                    <tr>
+                        <td>No puedo poner el símbolo <code>@</code></td>
+                        <td>Presiona: `Alt Gr + 2` o `Ctrl + Alt + 2` (para teclados en español).</td>
+                    </tr>
+                    <tr>
+                        <td>Authentication failed / Se pide usuario y contraseña</td>
+                        <td>Debes usar un **Personal Access Token (PAT)** de GitHub en lugar de tu contraseña. Genera uno en tu configuración de GitHub y úsalo como contraseña.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Funcionalidad del Botón Copiar ---
+            const codeContainers = document.querySelectorAll('.code-block-container');
+
+            codeContainers.forEach(container => {
+                const codeElement = container.querySelector('code');
+                if (!codeElement) return;
+
+                const button = document.createElement('button');
+                button.classList.add('copy-button');
+                button.textContent = 'Copiar';
+
+                button.addEventListener('click', () => {
+                    const codeText = codeElement.textContent;
+                    const cleanedText = codeText.trim();
+                    
+                    navigator.clipboard.writeText(cleanedText).then(() => {
+                        button.textContent = '¡Copiado!';
+                        setTimeout(() => {
+                            button.textContent = 'Copiar';
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Error al copiar el texto: ', err);
+                        alert('Error al intentar copiar. Por favor, copie manualmente.');
+                    });
+                });
+
+                container.appendChild(button);
+            });
+
+            // --- Funcionalidad del Desplegable (Collapsible) ---
+            const header = document.getElementById('errores-header');
+            const content = document.getElementById('errores-content');
+
+            header.addEventListener('click', () => {
+                const isExpanded = header.getAttribute('aria-expanded') === 'true';
+
+                if (isExpanded) {
+                    // Colapsar
+                    content.classList.remove('open');
+                    header.setAttribute('aria-expanded', 'false');
+                    content.setAttribute('aria-hidden', 'true');
+                    header.querySelector('.arrow').innerHTML = '▶';
+                } else {
+                    // Desplegar
+                    content.classList.add('open');
+                    header.setAttribute('aria-expanded', 'true');
+                    content.setAttribute('aria-hidden', 'false');
+                    header.querySelector('.arrow').innerHTML = '▼';
+                }
+            });
+            // Inicializar el estado de la flecha
+            header.querySelector('.arrow').innerHTML = '▶';
+        });
+    </script>
+</body>
+</html>
+```
